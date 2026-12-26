@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "umarahzamy.sidebar",
+	"version": "0.1.0",
+	"title": "Sidebar",
+	"description": "Collapses the Projects and sessions sidebar when focus enters a session's Changes, Files or Terminals pane; expanding it by hand keeps it open while you stay in that pane.",
+	"requires": ["pi.coding", "pi.layout", "pi.transcript"]
+}
