@@ -1,6 +1,7 @@
-// Collapses the Projects and sessions sidebar when focus enters a session's Changes, Files or Terminals pane. A
-// hidden side entry's `commands` component mounts the observer in each session frame; the sidebar is collapsed by
-// clicking Pi Roam's own collapse trigger (so pi.coding's stored sidebar state stays the one that owns it).
+// Collapses the Projects and sessions sidebar when focus enters a session's Changes, Files or Terminals pane, and
+// expands it when focus enters Chat (the transcript). A hidden side entry's `commands` component mounts the observer
+// in each session frame; the sidebar is toggled by clicking Pi Roam's own collapse trigger (so pi.coding's stored
+// sidebar state stays the one that owns it).
 
 import type { SessionId } from "@earendil-works/pi-roam/v1";
 import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
@@ -12,6 +13,8 @@ import { messages } from "./messages.ts";
 /** The invisible side entry whose `commands` component the session frame mounts (`SessionCommandsView`). */
 const ObserverPart = plugin("umarahzamy.sidebar").sidePart<undefined>("observer");
 
+/** The pane of the conversation (Chat). */
+const CHAT = "transcript";
 /** The side entries whose panes collapse the sidebar when they are focused or become active. */
 const TARGET_PANES = new Set(["side:pi.vcs.changes", "side:pi.files.pane", "side:pi.terminals.pane"]);
 /** A File pane has a pane per file: `side:pi.files.file/<encoded spot>`. */
@@ -60,10 +63,12 @@ function focusedPane(frame: HTMLElement): string | undefined {
 	return undefined;
 }
 
-/** Collapse the sidebar through Pi Roam's own collapse control, if it is expanded. */
-function collapseSidebar(): void {
+/** Collapse or expand the sidebar through Pi Roam's own collapse control, when it isn't already so. */
+function setSidebarCollapsed(collapsed: boolean): void {
 	const trigger = document.querySelector<HTMLElement>("[data-coding-rail-collapse]");
-	if (trigger?.getAttribute("aria-expanded") === "true") trigger.click();
+	if (trigger === null) return;
+	const expanded = trigger.getAttribute("aria-expanded") === "true";
+	if (collapsed ? expanded : !expanded) trigger.click();
 }
 
 /** Mounted in the session frame's command scope, drawing nothing; watches the session's area and collapses the sidebar. */
@@ -79,7 +84,8 @@ function SidebarObserver({ session }: SideCommandsProps<undefined>) {
 			const pane = focusedPane(frame);
 			if (pane === undefined || pane === last) return;
 			last = pane;
-			if (isTarget(pane)) collapseSidebar();
+			if (pane === CHAT) setSidebarCollapsed(false);
+			else if (isTarget(pane)) setSidebarCollapsed(true);
 		};
 		const soon = () => {
 			if (timer !== undefined) clearTimeout(timer);

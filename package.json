@@ -1,7 +1,7 @@
 {
 	"name": "pi-roam-sidebar",
-	"version": "0.1.0",
-	"description": "Collapses the Projects and sessions sidebar when focus enters a session's Changes, Files or Terminals pane; expanding it by hand keeps it open while you stay in that pane.",
+	"version": "0.2.0",
+	"description": "Collapses the Projects and sessions sidebar when focus enters a session's Changes, Files or Terminals pane, and expands it again in Chat; expanding it by hand keeps it open while you stay in that pane.",
 	"keywords": [
 		"pi-roam-plugin"
 	],

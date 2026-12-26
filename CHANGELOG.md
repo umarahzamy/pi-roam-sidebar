@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0]
+
+### Added
+
+- Expand the Projects and sessions sidebar when focus enters Chat (the transcript), beside collapsing it in Changes,
+  Files and Terminals.
+
 ## [0.1.0]
 
 ### Added
