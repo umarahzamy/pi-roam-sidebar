@@ -29,3 +29,16 @@ staying as they are in Pi Roam 1.12.
 ```sh
 pi-roam plugin install https://github.com/umarahzamy/pi-roam-sidebar
 ```
+
+## Develop
+
+Use Node.js 26.15.1 or newer:
+
+```sh
+npm install --ignore-scripts
+npm run check
+```
+
+There is no automated test suite yet; verify pane transitions and manual sidebar toggles in a running Pi Roam. See
+[AGENTS.md](AGENTS.md) for repository rules and [docs/layout-contract.md](docs/layout-contract.md) for pane ids, DOM
+attributes and state-machine rules.
